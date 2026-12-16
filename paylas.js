@@ -61,6 +61,7 @@ async function storyPaylas(imageUrl) {
       console.log(`PAYLAŞILDI: ${s.tarih} ${s.saat} ${s.dosya}`);
     } catch (e) {
       console.error(`HATA: ${s.dosya} — ${e.message}`); // retried on the next run
+      s.son_hata = e.message.slice(0, 300); // the run log needs a GitHub login; the commit shows this to anyone
       hata = true;
     }
     kaydet();
